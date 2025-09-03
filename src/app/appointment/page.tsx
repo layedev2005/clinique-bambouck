@@ -38,7 +38,7 @@ import { fr } from 'date-fns/locale';
 const appointmentFormSchema = z.object({
   fullName: z.string().min(2, { message: 'Le nom complet doit comporter au moins 2 caractères.' }),
   email: z.string().email({ message: 'Veuillez saisir une adresse e-mail valide.' }),
-  phone: z.string().optional(),
+  phone: z.string().regex(/^(70|76|77|78)\d{7}$/, { message: 'Veuillez entrer un numéro de téléphone sénégalais valide (ex: 771234567).' }),
   service: z.string({ required_error: 'Veuillez sélectionner un service.' }),
   appointmentDate: z.date({ required_error: 'Veuillez sélectionner une date pour votre rendez-vous.' }),
   reason: z.string().min(10, { message: 'Veuillez fournir une brève description (au moins 10 caractères).' }),
@@ -50,6 +50,12 @@ export default function AppointmentPage() {
 
   const form = useForm<z.infer<typeof appointmentFormSchema>>({
     resolver: zodResolver(appointmentFormSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      phone: '',
+      reason: '',
+    }
   });
 
   async function onSubmit(values: z.infer<typeof appointmentFormSchema>) {
@@ -108,9 +114,9 @@ export default function AppointmentPage() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Numéro de téléphone (facultatif)</FormLabel>
+                      <FormLabel>Numéro de téléphone</FormLabel>
                       <FormControl>
-                        <Input placeholder="(123) 456-7890" {...field} />
+                        <Input placeholder="771234567" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
