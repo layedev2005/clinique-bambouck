@@ -9,8 +9,8 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/appointment", label: "Appointment" },
+  { href: "/", label: "Accueil" },
+  { href: "/appointment", label: "Rendez-vous" },
   { href: "/faq", label: "FAQ" },
 ];
 
@@ -37,7 +37,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2">
           <Stethoscope className="h-6 w-6 text-primary" />
           <span className="font-headline text-lg font-semibold text-foreground">
-            Bambouck Clinic
+            Clinique Bambouck
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6">
@@ -48,7 +48,7 @@ export function Header() {
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle navigation menu</span>
+                <span className="sr-only">Ouvrir/fermer le menu de navigation</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right">

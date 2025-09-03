@@ -30,7 +30,7 @@ export default function FAQPage() {
       const result = await getFaqsAction({ clinicDescription, targetAudience });
       setFaqs(result.faqs);
     } catch (error) {
-      console.error('Failed to generate FAQs:', error);
+      console.error('Échec de la génération des FAQ:', error);
       // You could show a toast notification here
     } finally {
       setIsLoading(false);
@@ -43,31 +43,31 @@ export default function FAQPage() {
         <div className="lg:col-span-1">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Generate FAQs</CardTitle>
+              <CardTitle className="font-headline text-2xl">Générer des FAQ</CardTitle>
               <CardDescription>
-                Describe your clinic and target audience to generate relevant FAQs using AI.
+                Décrivez votre clinique et votre public cible pour générer des FAQ pertinentes à l'aide de l'IA.
               </CardDescription>
             </CardHeader>
             <form onSubmit={handleSubmit}>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="clinicDescription">Clinic Description</Label>
+                  <Label htmlFor="clinicDescription">Description de la clinique</Label>
                   <Textarea
                     id="clinicDescription"
                     name="clinicDescription"
-                    placeholder="e.g., A modern clinic specializing in family medicine and pediatrics."
-                    defaultValue="A modern clinic specializing in family medicine and pediatrics, offering services like general checkups, vaccinations, and minor procedures. We focus on providing personalized and preventative care in a friendly environment."
+                    placeholder="par exemple, une clinique moderne spécialisée en médecine familiale et pédiatrie."
+                    defaultValue="Une clinique moderne spécialisée en médecine familiale et pédiatrie, offrant des services tels que des bilans de santé généraux, des vaccinations et des interventions mineures. Nous nous concentrons sur la fourniture de soins personnalisés et préventifs dans un environnement convivial."
                     rows={5}
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="targetAudience">Target Audience</Label>
+                  <Label htmlFor="targetAudience">Public cible</Label>
                   <Textarea
                     id="targetAudience"
                     name="targetAudience"
-                    placeholder="e.g., Young families and elderly patients in the local community."
-                    defaultValue="Young families with children, working professionals, and elderly patients in the suburban neighborhood of Willow Creek."
+                    placeholder="par exemple, jeunes familles et patients âgés de la communauté locale."
+                    defaultValue="Jeunes familles avec enfants, professionnels en activité et patients âgés du quartier de banlieue de Willow Creek."
                     rows={3}
                     required
                   />
@@ -76,7 +76,7 @@ export default function FAQPage() {
               <CardFooter>
                 <Button type="submit" disabled={isLoading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  {isLoading ? 'Generating...' : 'Generate FAQs'}
+                  {isLoading ? 'Génération...' : 'Générer des FAQ'}
                 </Button>
               </CardFooter>
             </form>
@@ -84,7 +84,7 @@ export default function FAQPage() {
         </div>
 
         <div className="lg:col-span-2">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold mb-6">Frequently Asked Questions</h2>
+          <h2 className="font-headline text-3xl md:text-4xl font-bold mb-6">Foire aux questions</h2>
           {isLoading && (
              <div className="space-y-4">
               <Skeleton className="h-12 w-full" />
@@ -97,7 +97,7 @@ export default function FAQPage() {
 
           {!isLoading && faqs.length === 0 && (
             <div className="flex items-center justify-center h-64 border-2 border-dashed rounded-lg">
-                <p className="text-muted-foreground">Your generated FAQs will appear here.</p>
+                <p className="text-muted-foreground">Vos FAQ générées apparaîtront ici.</p>
             </div>
           )}
 

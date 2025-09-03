@@ -33,14 +33,15 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useState } from 'react';
+import { fr } from 'date-fns/locale';
 
 const appointmentFormSchema = z.object({
-  fullName: z.string().min(2, { message: 'Full name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
+  fullName: z.string().min(2, { message: 'Le nom complet doit comporter au moins 2 caractères.' }),
+  email: z.string().email({ message: 'Veuillez saisir une adresse e-mail valide.' }),
   phone: z.string().optional(),
-  service: z.string({ required_error: 'Please select a service.' }),
-  appointmentDate: z.date({ required_error: 'Please select a date for your appointment.' }),
-  reason: z.string().min(10, { message: 'Please provide a brief reason (at least 10 characters).' }),
+  service: z.string({ required_error: 'Veuillez sélectionner un service.' }),
+  appointmentDate: z.date({ required_error: 'Veuillez sélectionner une date pour votre rendez-vous.' }),
+  reason: z.string().min(10, { message: 'Veuillez fournir une brève description (au moins 10 caractères).' }),
 });
 
 export default function AppointmentPage() {
@@ -59,8 +60,8 @@ export default function AppointmentPage() {
     
     console.log(values);
     toast({
-      title: 'Appointment Booked!',
-      description: `Thank you, ${values.fullName}. Your appointment for ${values.service} on ${format(values.appointmentDate, "PPP")} has been scheduled.`,
+      title: 'Rendez-vous réservé!',
+      description: `Merci, ${values.fullName}. Votre rendez-vous pour ${values.service} le ${format(values.appointmentDate, "PPP", { locale: fr })} a été programmé.`,
       className: 'bg-accent text-accent-foreground'
     });
     form.reset();
@@ -71,7 +72,7 @@ export default function AppointmentPage() {
       <div className="max-w-2xl mx-auto">
         <Card>
           <CardHeader className="text-center">
-            <CardTitle className="font-headline text-3xl md:text-4xl">Schedule an Appointment</CardTitle>
+            <CardTitle className="font-headline text-3xl md:text-4xl">Prendre un rendez-vous</CardTitle>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -81,7 +82,7 @@ export default function AppointmentPage() {
                   name="fullName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name</FormLabel>
+                      <FormLabel>Nom et prénom</FormLabel>
                       <FormControl>
                         <Input placeholder="John Doe" {...field} />
                       </FormControl>
@@ -107,7 +108,7 @@ export default function AppointmentPage() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone Number (Optional)</FormLabel>
+                      <FormLabel>Numéro de téléphone (facultatif)</FormLabel>
                       <FormControl>
                         <Input placeholder="(123) 456-7890" {...field} />
                       </FormControl>
@@ -124,14 +125,14 @@ export default function AppointmentPage() {
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a medical service" />
+                            <SelectValue placeholder="Sélectionnez un service médical" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="Cardiology">Cardiology</SelectItem>
-                          <SelectItem value="Pharmacy">Pharmacy</SelectItem>
-                          <SelectItem value="Laboratory">Laboratory</SelectItem>
-                          <SelectItem value="General Checkup">General Checkup</SelectItem>
+                          <SelectItem value="Cardiologie">Cardiologie</SelectItem>
+                          <SelectItem value="Pharmacie">Pharmacie</SelectItem>
+                          <SelectItem value="Laboratoire">Laboratoire</SelectItem>
+                          <SelectItem value="Bilan de santé général">Bilan de santé général</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -143,7 +144,7 @@ export default function AppointmentPage() {
                   name="appointmentDate"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Appointment Date</FormLabel>
+                      <FormLabel>Date du rendez-vous</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -155,9 +156,9 @@ export default function AppointmentPage() {
                               )}
                             >
                               {field.value ? (
-                                format(field.value, 'PPP')
+                                format(field.value, 'PPP', { locale: fr })
                               ) : (
-                                <span>Pick a date</span>
+                                <span>Choisissez une date</span>
                               )}
                               <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -172,6 +173,7 @@ export default function AppointmentPage() {
                               date < new Date() || date < new Date('1900-01-01')
                             }
                             initialFocus
+                            locale={fr}
                           />
                         </PopoverContent>
                       </Popover>
@@ -184,9 +186,9 @@ export default function AppointmentPage() {
                   name="reason"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Reason for Visit</FormLabel>
+                      <FormLabel>Raison de la visite</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Briefly describe the reason for your appointment..." {...field} />
+                        <Textarea placeholder="Décrivez brièvement la raison de votre rendez-vous..." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -194,7 +196,7 @@ export default function AppointmentPage() {
                 />
                 <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isLoading}>
                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Book Appointment
+                  Prendre rendez-vous
                 </Button>
               </form>
             </Form>
